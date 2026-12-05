@@ -1,0 +1,11 @@
+.brand-mark{width:34px;height:34px;background:transparent;color:inherit;flex:none}
+.brand-mark img{display:block;width:34px;height:34px;object-fit:contain}
+.ad-slot{max-width:728px;min-height:90px;margin:24px auto;border-radius:8px}
+.ad-slot[hidden]{display:none}
+.privacy-page{max-width:760px;margin:0 auto;padding-top:28px}
+.privacy-page h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(38px,5vw,58px);font-weight:500;line-height:1.1;margin:8px 0 6px}
+.privacy-updated{font-size:10px;color:var(--muted);margin:0 0 30px}
+.privacy-page section{padding:18px 0;border-top:1px solid var(--line)}
+.privacy-page section h2{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;margin:0 0 8px}
+.privacy-page section p{font-size:12px;line-height:1.8;color:#637469;margin:0}
+@media(max-width:540px){.ad-slot{min-height:70px;margin:18px auto}.privacy-page{padding:12px 3px 25px}footer{flex-wrap:wrap;justify-content:center}}

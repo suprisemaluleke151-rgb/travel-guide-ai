@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f3">
+  <meta name="description" content="Explore places, sketch a trip budget, and keep travel essentials together.">
+  <meta property="og:title" content="Travel Guide — Your trip, thoughtfully planned">
+  <meta property="og:description" content="Explore places, sketch a trip budget and keep travel essentials together.">
+  <meta property="og:type" content="website">
+  <title>Travel Guide — Your trip, thoughtfully planned</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="launch.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <script src="ads-config.js" defer></script>
+  <script src="ads.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Travel Guide home"><span class="brand-mark" aria-hidden="true"><img src="icon.svg" alt=""></span> travel guide</a>
+    <nav aria-label="Main navigation"><a href="#explore">Explore</a><a href="#plan">Plan a trip</a><a href="#travel-kit">Travel kit</a></nav>
+    <span class="header-note">Made for the journey</span>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <p class="eyebrow">GO FURTHER, FEEL MORE PREPARED</p>
+      <h1>Big world.<br><em>Better planned.</em></h1>
+      <p class="hero-copy">Find places that fit your kind of trip, sketch a budget, and gather your essentials in one place.</p>
+      <a class="hero-link" href="#plan">Start planning <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <div id="adTop" class="ad-slot" hidden aria-label="Advertisement"></div>
+
+    <section id="plan" class="planner-layout" aria-labelledby="plan-title">
+      <form id="tripForm" class="planner-card" novalidate>
+        <div class="card-heading"><span class="step-number">01</span><div><h2 id="plan-title">Plan your trip</h2><p>Build a first draft around what matters to you.</p></div></div>
+        <div class="field">
+          <label for="destination">Where are you going?</label>
+          <input id="destination" name="destination" list="destinations" type="text" placeholder="City or destination" autocomplete="off" required>
+          <datalist id="destinations"></datalist>
+          <small class="field-hint">Choose a featured destination or enter any place in the world.</small>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label for="origin">Flying or travelling from</label><input id="origin" name="origin" type="text" placeholder="City or airport" autocomplete="address-level2"></div>
+          <div class="field"><label for="budget">Trip budget (ZAR)</label><div class="input-prefix"><span aria-hidden="true">R</span><input id="budget" name="budget" type="number" min="1" step="1" placeholder="20 000" required></div></div>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label for="travelers">Travelers</label><input id="travelers" name="travelers" type="number" min="1" max="100" step="1" value="2" required></div>
+          <div class="field"><label for="rooms">Hotel rooms</label><input id="rooms" name="rooms" type="number" min="1" max="50" step="1" value="1" required></div>
+        </div>
+        <fieldset class="field-set"><legend>When are you travelling?</legend><div class="field-grid">
+          <div class="field"><label for="departureDate">Check-in / departure</label><input id="departureDate" name="departureDate" type="date" required></div>
+          <div class="field"><label for="returnDate">Check-out / return</label><input id="returnDate" name="returnDate" type="date" required></div>
+        </div></fieldset>
+        <fieldset class="field-set"><legend>Your travel style</legend><div class="choice-row style-row">
+          <label class="choice"><input type="radio" name="travelStyle" value="budget" required><span class="choice-title">Value</span><small>Keep it affordable</small></label>
+          <label class="choice"><input type="radio" name="travelStyle" value="standard"><span class="choice-title">Balanced</span><small>A bit of both</small></label>
+          <label class="choice"><input type="radio" name="travelStyle" value="luxury"><span class="choice-title">Comfort</span><small>Make it special</small></label>
+        </div></fieldset>
+        <fieldset class="field-set"><legend>What would you love to do? <span class="optional">Choose any</span></legend><div class="choice-row interest-row">
+          <label class="choice"><input type="checkbox" name="interests" value="food"> Food</label>
+          <label class="choice"><input type="checkbox" name="interests" value="nature"> Nature</label>
+          <label class="choice"><input type="checkbox" name="interests" value="shopping"> Shopping</label>
+          <label class="choice"><input type="checkbox" name="interests" value="culture"> Culture</label>
+          <label class="choice"><input type="checkbox" name="interests" value="adventure"> Adventure</label>
+          <label class="choice"><input type="checkbox" name="interests" value="relaxation"> Relaxation</label>
+          <label class="choice"><input type="checkbox" name="interests" value="nightlife"> Nightlife</label>
+          <label class="choice"><input type="checkbox" name="interests" value="family"> Family-friendly</label>
+        </div></fieldset>
+        <button class="submit-button" type="submit">Create my trip sketch <span aria-hidden="true">→</span></button>
+        <p class="privacy-note">No account needed. Booking searches open on provider sites.</p>
+      </form>
+
+      <aside id="trip-results" class="results-panel" aria-live="polite" aria-atomic="false">
+        <div class="results-top"><span class="step-number light">02</span><span class="results-label">YOUR TRIP, TAKING SHAPE</span></div>
+        <div id="emptyState" class="empty-state"><div class="sun-icon" aria-hidden="true">☼</div><h2>More than a<br>place to stay.</h2><p>Start with your destination and interests. We’ll gather a guide, planning estimate, booking search links and a useful checklist.</p><div class="empty-decoration" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+        <div id="tripReport" class="trip-report" hidden></div>
+      </aside>
+    </section>
+
+    <section id="explore" class="explore-section">
+      <div class="section-heading"><div><p class="eyebrow">A FEW PLACES TO SPARK AN IDEA</p><h2>Where will curiosity take you?</h2></div><p>Explore a starting set of destinations. Enter any destination above to search beyond this collection.</p></div>
+      <div id="destinationGrid" class="destination-grid"></div>
+    </section>
+
+    <div id="adExplore" class="ad-slot" hidden aria-label="Advertisement"></div>
+
+    <section id="travel-kit" class="kit-section">
+      <div class="section-heading"><div><p class="eyebrow">THE OFTEN-FORGOTTEN BITS</p><h2>Your travel kit</h2></div><p>A practical checklist for the things that make travel smoother. Your ticked items stay on this device.</p></div>
+      <div class="kit-grid">
+        <article class="kit-card"><span class="kit-icon">01</span><h3>Before you go</h3><div id="beforeChecklist" class="checklist"></div></article>
+        <article class="kit-card"><span class="kit-icon">02</span><h3>Keep handy</h3><div id="duringChecklist" class="checklist"></div></article>
+        <article class="kit-card kit-offline"><span class="kit-icon">03</span><h3>Offline trip card</h3><p class="kit-intro">Save your itinerary details on this device, then download a copy for when you’re offline.</p><label for="stayAddress">Stay address</label><textarea id="stayAddress" rows="2" placeholder="Hotel name and street address"></textarea><div class="field-grid"><div><label for="trustedContact">Trusted contact</label><input id="trustedContact" type="text" placeholder="Name and phone"></div><div><label for="localEmergency">Local emergency number</label><input id="localEmergency" type="text" placeholder="Check official local source"></div></div><div class="offline-actions"><button id="saveOfflineCard" type="button">Save on this device</button><button id="downloadOfflineCard" type="button" class="secondary-button">Download copy</button><button id="clearOfflineCard" type="button" class="text-button">Clear saved info</button></div><p id="offlineStatus" class="kit-status" aria-live="polite">Only save information on a device you trust. Don’t store passport numbers, payment details or passwords here.</p></article>
+        <article class="kit-card kit-converter"><span class="kit-icon">04</span><h3>Currency quick check</h3><p class="kit-intro">Get the latest published reference rate. Your bank or card provider may use a different rate or add fees.</p><div class="converter-inputs"><div><label for="currencyAmount">Foreign amount</label><input id="currencyAmount" type="number" min="0" step="any" placeholder="100"></div><div><label for="currencyCode">Currency code</label><input id="currencyCode" type="text" maxlength="3" placeholder="JPY" autocomplete="off"></div></div><div><label for="exchangeRate">Units per 1 ZAR (editable)</label><input id="exchangeRate" type="number" min="0.000001" step="any" placeholder="Rate loads here"></div><div class="offline-actions"><button id="getLiveRate" type="button">Get latest rate</button></div><p id="conversionResult" class="conversion-result" aria-live="polite">Enter a 3-letter currency code to load a reference rate.</p><a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">About the reference rates ↗</a></article>
+      </div>
+    </section>
+    <p class="disclaimer">Destination notes and budget figures are starting points, not live or official advice. Confirm current prices, booking terms, entry requirements, health guidance and local conditions with the relevant providers and authorities.</p>
+  </main>
+  <footer><span>✈ Travel Guide</span><span>Curated starter guides · AI travel help is on hold.</span><a href="privacy.html">Privacy</a><a href="#home">Back to top ↑</a></footer>
+</body>
+</html>
